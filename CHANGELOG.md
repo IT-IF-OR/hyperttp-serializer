@@ -1,5 +1,29 @@
 # Changelog
 
+## [3.0.4] - 2026-12-03
+
+### Changed
+
+- Use `hformen` to serialize default `application/x-www-form-urlencoded` request bodies.
+- Remove the obsolete form A/B benchmark harness and its `ufo` development dependency; retain the current stage and controlled native-comparison harnesses.
+- Update `@hyperttp/types` to `^0.5.8` and development tooling dependencies.
+
+### Fixed
+
+- Read only own enumerable content-type headers and preserve metadata updates when the default body setter creates the request.
+- Avoid mutating a request returned by a custom `setBody` callback.
+
+### Tests
+
+- Add native-form compatibility coverage for records, iterable bodies, UTF-16 values and keys, conversion errors, frozen requests, and FormParams bodies.
+
+### Tooling
+
+- Add explicit Node.js, Bun, Deno, and headless Chromium test commands plus a sequential four-runtime matrix; preserve the existing `test` command.
+- Merge the base test configuration into a separate Playwright browser configuration, align the browser provider with Vitest 5.1.2, and document setup and commands in English and Russian.
+- Add root-level `tsconfig.test.json` and include source and test typechecking in the `typecheck` command.
+- Add GitHub Actions quality/build checks and Node.js, Bun, Deno, and Chromium runtime jobs; create a missing `v<version>` tag only after all required jobs succeed on a push to `main`, without replacing existing tags.
+
 ## [2.0.1] - 2026-11-02
 
 ### Changed
